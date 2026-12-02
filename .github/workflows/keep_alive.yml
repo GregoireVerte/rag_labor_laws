@@ -2,8 +2,9 @@ name: Keep Alive HF n8n
 
 on:
   schedule:
-    # Odpala się 2 razy na dobę: ok. 06:15 i 18:15 UTC (+ max. 50 minut)
-    - cron: "15 6,18 * * *"
+    # Odpala się 2 razy na dobę: ok. 06:37 i 18:37 UTC (+ max. 50 minut)
+    # Nietypowa minuta (37) zmniejsza opóźnienia w kolejce GitHub Actions
+    - cron: "37 6,18 * * *"
   workflow_dispatch: # Pozwala odpalić ręcznie przyciskiem w GitHubie
 
 jobs:
@@ -24,4 +25,7 @@ jobs:
             -H "Content-Type: application/json" \
             -H "Accept: application/json" \
             -d '{"source": "github_actions", "action": "ping"}' \
+            --retry 5 \
+            --retry-delay 30 \
+            --retry-all-errors \
             --fail --verbose
